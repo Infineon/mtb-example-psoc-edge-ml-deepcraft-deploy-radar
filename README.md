@@ -10,7 +10,7 @@ This code example has a three project structure: CM33 secure, CM33 non-secure, a
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-psoc-edge-ml-deepcraft-deploy-radar)
 
-[Provide feedback on this code example.](https://cypress.co1.qualtrics.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDIwMzEiLCJTcGVjIE51bWJlciI6IjAwMi00MjAzMSIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBNYWNoaW5lIGxlYXJuaW5nIOKAkyBERUVQQ1JBRlQmdHJhZGU7IGRlcGxveSByYWRhciIsInJpZCI6InNhc2hpcmVraGEgc3VkYXJzYW5hbSIsIkRvYyB2ZXJzaW9uIjoiMS4wLjAiLCJEb2MgTGFuZ3VhZ2UiOiJFbmdsaXNoIiwiRG9jIERpdmlzaW9uIjoiTUNEIiwiRG9jIEJVIjoiSUNXIiwiRG9jIEZhbWlseSI6IlBTT0MifQ==)
+[Provide feedback on this code example.](https://cypress.co1.qualtrics.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDIwMzEiLCJTcGVjIE51bWJlciI6IjAwMi00MjAzMSIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IEVkZ2UgTUNVOiBNYWNoaW5lIGxlYXJuaW5nIOKAkyBERUVQQ1JBRlQmdHJhZGU7IGRlcGxveSByYWRhciIsInJpZCI6InNhc2hpcmVraGEgc3VkYXJzYW5hbSIsIkRvYyB2ZXJzaW9uIjoiMS4xLjAiLCJEb2MgTGFuZ3VhZ2UiOiJFbmdsaXNoIiwiRG9jIERpdmlzaW9uIjoiTUNEIiwiRG9jIEJVIjoiSUNXIiwiRG9jIEZhbWlseSI6IlBTT0MifQ==)
 
 See the [Design and implementation](docs/design_and_implementation.md) for the functional description of this code example.
 
@@ -37,45 +37,6 @@ See the [Design and implementation](docs/design_and_implementation.md) for the f
 ## Supported kits (make variable 'TARGET')
 
 - [PSOC&trade; Edge E84 AI Kit](https://www.infineon.com/KIT_PSE84_AI) (`KIT_PSE84_AI`) – Default value of `TARGET`
-- [PSOC&trade; Edge E84 Evaluation Kit](https://www.infineon.com/KIT_PSE84_EVAL) (`KIT_PSE84_EVAL_EPC2`)
-- [PSOC&trade; Edge E84 Evaluation Kit](https://www.infineon.com/KIT_PSE84_EVAL) (`KIT_PSE84_EVAL_EPC4`)
-
-
-## Hardware setup
-
-This example uses the board's default configuration. See the kit user guide to ensure that the board is configured correctly.
-
-Ensure the following jumper and pin configuration on board.
-- BOOT SW must be in the HIGH/ON position
-- J20 and J21 must be in the tristate/not connected (NC) position
-
-> **Note:** This hardware setup is not required for KIT_PSE84_AI.
-
-## Software setup
-
-See the [ModusToolbox&trade; tools package installation guide](https://www.infineon.com/ModusToolboxInstallguide) for information about installing and configuring the tools package.
-
-Install a terminal emulator if you do not have one. Instructions in this document use [Tera Term](https://teratermproject.github.io/index-en.html).
-
-This example requires no additional software or tools.
-
-
-## Operation
-
-See [Using the code example](docs/using_the_code_example.md) for instructions on creating a project, opening it in various supported IDEs, and performing tasks, such as building, programming, and debugging the application within the respective IDEs.
-
-1. The example can be configured to run the model on either CM33 or the CM55 (default) CPUs. In the *common.mk* file, set `ML_DEEPCRAFT_CPU` to 'cm33' or 'cm55' based on your CPU. You can set the quantization and inference engine settings in the CM33 NS and CM55 project Makefiles
-
-   **Table 1. Model Inferencing Configurations**
-
-   Location    | Parameter | Option    | Description
-
-
-
-## Supported kits (make variable 'TARGET')
-
-- [PSOC&trade; Edge E84 AI Kit](https://www.infineon.com/KIT_PSE84_AI) (`KIT_PSE84_AI`) – Default value of `TARGET`
-
 
 ## Hardware setup
 
@@ -145,6 +106,7 @@ Document title: *CE242031* – *PSOC&trade; Edge MCU: Machine learning – DEEPC
  Version | Description of change
  ------- | ---------------------
  1.0.0   | New code example
+ 1.1.0   | Modified CE structure
 <br>
 
 

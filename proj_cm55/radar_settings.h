@@ -1,13 +1,11 @@
 /******************************************************************************
-* File Name:   radar.h
+* File Name:   radar_settings.h
 *
-* Description: This file implements the interface with the Radar sensor, as
-*              well as the Radar GPIO ISR to feed the radar data processing block.
+* Description: This file contains configuration settings for radar sensor.
 *
 * Related Document: See README.md
 *
-*
-********************************************************************************
+*******************************************************************************
 * Copyright 2025, Cypress Semiconductor Corporation (an Infineon company) or
 * an affiliate of Cypress Semiconductor Corporation.  All rights reserved.
 *
@@ -40,35 +38,84 @@
 * so agrees to indemnify Cypress against all liability.
 *******************************************************************************/
 
-#ifndef SHARED_SRC_RADAR_H_
-#define SHARED_SRC_RADAR_H_
-
-#include "xensiv_bgt60trxx_edge.h"
-#include "xensiv_bgt60trxx_platform.h"
-#include "model.h"
-
-#define RING_BUFFER_SIZE 0x00010000 /* 64k samples */
-
-/*******************************************************************************
-* Types
-*******************************************************************************/
-typedef struct {
-    xensiv_bgt60trxx_mtb_t bgt60_obj;
-    uint16_t bgt60_buffer0[16384];
-    uint16_t bgt60_buffer1[16384];
-    float bgt60_send_buffer[RING_BUFFER_SIZE];
-    bool have_data;
-    int skipped_frames;
-} dev_bgt60trxx_t;
-
-__attribute__ ((section(".cy_socmem_data"), used)) static dev_bgt60trxx_t radar = {0}; 
+#ifndef XENSIV_BGT60TRXX_CONF_H
+#define XENSIV_BGT60TRXX_CONF_H
 
 
-/*******************************************************************************
-* Function Prototypes
-********************************************************************************/
-cy_rslt_t radar_init(dev_bgt60trxx_t *radar);
-cy_rslt_t radar_data_process(dev_bgt60trxx_t *radar);
+struct radar_config {
+    uint64_t start_freq;
+    uint64_t end_freq;
+    uint32_t samples_per_chirp;
+    uint32_t chirps_per_frame;
+    uint32_t rx_antennas;
+    uint32_t tx_antennas;
+    uint32_t sample_rate;
+    float   chirp_repetition_time;
+    float   frame_repetition_time;
+    uint32_t frame_rate;
+    uint32_t num_samples_per_frame;
+    uint32_t fifo_int_level;
+    uint32_t number_of_regs;
+    uint32_t* register_list;
+};
+
+/* Simple radar configuration.. */
+#define P0_XENSIV_BGT60TRXX_CONF_DEVICE (XENSIV_DEVICE_BGT60TR13C)
+#define P0_XENSIV_BGT60TRXX_CONF_START_FREQ_HZ (61020099000)
+#define P0_XENSIV_BGT60TRXX_CONF_END_FREQ_HZ (61479903000)
+#define P0_XENSIV_BGT60TRXX_CONF_NUM_SAMPLES_PER_CHIRP (128)
+#define P0_XENSIV_BGT60TRXX_CONF_NUM_CHIRPS_PER_FRAME (1)
+#define P0_XENSIV_BGT60TRXX_CONF_NUM_RX_ANTENNAS (1)
+#define P0_XENSIV_BGT60TRXX_CONF_NUM_TX_ANTENNAS (1)
+#define P0_XENSIV_BGT60TRXX_CONF_SAMPLE_RATE (2352941)
+#define P0_XENSIV_BGT60TRXX_CONF_CHIRP_REPETITION_TIME_S (6.21125e-05)
+#define P0_XENSIV_BGT60TRXX_CONF_FRAME_REPETITION_TIME_S (0.00500407)
+#define P0_XENSIV_BGT60TRXX_CONF_NUM_REGS (38)
 
 
-#endif /* SHARED_SRC_RADAR_H_ */
+uint32_t register_list_p0[] = {
+    0x11e8270UL,
+    0x3088210UL,
+    0x9e967fdUL,
+    0xb0805b4UL,
+    0xd1027ffUL,
+    0xf010700UL,
+    0x11000000UL,
+    0x13000000UL,
+    0x15000000UL,
+    0x17000be0UL,
+    0x19000000UL,
+    0x1b000000UL,
+    0x1d000000UL,
+    0x1f000b60UL,
+    0x21103c51UL,
+    0x231ff41fUL,
+    0x25006f7bUL,
+    0x2d000490UL,
+    0x3b000480UL,
+    0x49000480UL,
+    0x57000480UL,
+    0x5911be0eUL,
+    0x5b44c40aUL,
+    0x5d000000UL,
+    0x5f787e1eUL,
+    0x61f5208aUL,
+    0x630000a4UL,
+    0x65000252UL,
+    0x67000080UL,
+    0x69000000UL,
+    0x6b000000UL,
+    0x6d000000UL,
+    0x6f093910UL,
+    0x7f000100UL,
+    0x8f000100UL,
+    0x9f000100UL,
+    0xad000000UL,
+    0xb7000000UL,
+};
+
+
+
+#endif /* XENSIV_BGT60TRXX_CONF_H */
+
+/* [] END OF FILE */
