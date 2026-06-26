@@ -7,7 +7,7 @@
 #
 ################################################################################
 # \copyright
-# (c) 2024-2025, Infineon Technologies AG, or an affiliate of Infineon
+# (c) 2024-2026, Infineon Technologies AG, or an affiliate of Infineon
 # Technologies AG.  SPDX-License-Identifier: Apache-2.0
 # 
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -41,7 +41,7 @@ VERBOSE=
 # Neural Network Configuration. Options include
 #
 # int8x8   -- 8-bit fixed-point for the input data and weights
-NN_TYPE=int8x8
+NN_TYPE=float
 
 # Choose the inference engine
 # tflm      -- TensorFlow Lite for Microcontrollers inference engine with interpreter
@@ -116,6 +116,11 @@ ifeq (int8x8, $(NN_TYPE))
 COMPONENTS+=ML_INT8x8
 endif
 
+# Check which kit is being used
+ifeq (APP_KIT_PSE84_HMI, $(TARGET))
+DEFINES+=USE_KIT_PSE84_HMI
+endif
+
 # Select softfp or hardfp floating point. Default is softfp.
 VFP_SELECT+=hardfp
 
@@ -164,9 +169,9 @@ CY_APP_PATH=
 
 # Relative path to the shared repo location.
 #
-# All .mtb files have the format, <URI>#<COMMIT>#<LOCATION>. If the <LOCATION> field 
-# begins with $$ASSET_REPO$$, then the repo is deposited in the path specified by 
-# the CY_GETLIBS_SHARED_PATH variable. The default location is one directory level 
+# All .mtb files have the format, <URI>#<COMMIT>#<LOCATION>. If the <LOCATION> field
+# begins with $$ASSET_REPO$$, then the repo is deposited in the path specified by
+# the CY_GETLIBS_SHARED_PATH variable. The default location is one directory level
 # above the current app directory.
 # This is used with CY_GETLIBS_SHARED_NAME variable, which specifies the directory name.
 CY_GETLIBS_SHARED_PATH=../..

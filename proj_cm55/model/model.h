@@ -1,15 +1,15 @@
 /*
-* ImagiNet Compiler 5.5.3417.65534+eec6da02588e3e83732ce489840158da4d7ee938
+* ImagiNet Compiler 5.8.4292+50129d917517243fc033cba30ce355705c84a08c
 * Copyright © 2023- Imagimob AB, All Rights Reserved.
 * 
-* Generated at 09/04/2025 10:32:39 UTC. Any changes will be lost.
+* Generated at 02/20/2026 09:54:36 UTC. Any changes will be lost.
 * 
-* Model ID  9b2985cd-f056-4eb5-b4b0-5bcc47ba9f79
+* Model ID  850a926a-3fd3-4acd-9280-478d7a438955
 * 
 * Memory    Size                      Efficiency
-* Buffers   32500 bytes (RAM)         100 %
-* State     42924 bytes (RAM)         100 %
-* Readonly  93808 bytes (Flash)       100 %
+* Buffers   2600 bytes (RAM)          100 %
+* State     19516 bytes (RAM)         100 %
+* Readonly  77360 bytes (Flash)       100 %
 * 
 * Exported functions:
 * 
@@ -19,7 +19,7 @@
 *  int IMAI_dequeue(float *data_out);
 * 
 *  @description: Try write data to model.
-*  @param data_in Input features. Input float[1,1,128].
+*  @param data_in Input features. Input float[128].
 *  @return IPWIN_RET_SUCCESS (0) or IPWIN_RET_NODATA (-1), IPWIN_RET_ERROR (-2), IPWIN_RET_STREAMEND (-3)
 *  int IMAI_enqueue(const float *data_in);
 * 
@@ -39,16 +39,14 @@
 *   tl;dr Compile using gcc with -O3 or -Ofast
 * 
 * Notes:
-*     -> This code was generated with DEEPCRAFT Studio using:
-*         ml-coretools 3.0.0.8583.
-*         tensorflow 2.15.0.
-*         ethos-u-vela 3.11.0.
-*     -> This code requires the following Modus Toolbox libraries (add them to your
-*     project using the Library Manager):
-*         ml-middleware 3.1.0.
-*         ml-tflite-micro 3.1.0.
-*     -> This code requires the Modus Toolbox PSOC Edge E84 Early Access Pack (EAP)
-*     version 0.3.2.5362.
+*   -> This code was generated with DEEPCRAFT Studio using:
+*       ml-coretools 3.0.1.9035.
+*       tensorflow 2.19.0.
+*       ethos-u-vela 4.3.0.
+*   -> This code requires the following Modus Toolbox libraries (add them to your
+*   project using the Library Manager):
+*       ml-middleware 3.1.0.
+*       ml-tflite-micro 3.1.0.
 */
 
 #include <stdbool.h>
@@ -62,29 +60,29 @@ typedef int32_t q31_t;       // 32-bit fractional data type in Q1.31 format.
 typedef int64_t q63_t;       // 64-bit fractional data type in Q1.63 format.
 
 // Model GUID (16 bytes)
-#define IMAI_MODEL_ID {0xcd, 0x85, 0x29, 0x9b, 0x56, 0xf0, 0xb5, 0x4e, 0xb4, 0xb0, 0x5b, 0xcc, 0x47, 0xba, 0x9f, 0x79}
+#define IMAI_MODEL_ID {0x6a, 0x92, 0x0a, 0x85, 0xd3, 0x3f, 0xcd, 0x4a, 0x92, 0x80, 0x47, 0x8d, 0x7a, 0x43, 0x89, 0x55}
 
 
 // First nibble is bit encoding, second nibble is number of bytes
-#define IMAGINET_TYPES_NONE    (0x0)
-#define IMAGINET_TYPES_FLOAT32    (0x14)
-#define IMAGINET_TYPES_FLOAT64    (0x18)
-#define IMAGINET_TYPES_INT8    (0x21)
+#define IMAGINET_TYPES_NONE (0x0)
+#define IMAGINET_TYPES_FLOAT32  (0x14)
+#define IMAGINET_TYPES_FLOAT64  (0x18)
+#define IMAGINET_TYPES_INT8 (0x21)
 #define IMAGINET_TYPES_INT16    (0x22)
 #define IMAGINET_TYPES_INT32    (0x24)
 #define IMAGINET_TYPES_INT64    (0x28)
-#define IMAGINET_TYPES_Q7    (0x31)
-#define IMAGINET_TYPES_Q15    (0x32)
-#define IMAGINET_TYPES_Q31    (0x34)
-#define IMAGINET_TYPES_BOOL    (0x41)
-#define IMAGINET_TYPES_STRING    (0x54)
-#define IMAGINET_TYPES_D8    (0x61)
-#define IMAGINET_TYPES_D16    (0x62)
-#define IMAGINET_TYPES_D32    (0x64)
+#define IMAGINET_TYPES_Q7   (0x31)
+#define IMAGINET_TYPES_Q15  (0x32)
+#define IMAGINET_TYPES_Q31  (0x34)
+#define IMAGINET_TYPES_BOOL (0x41)
+#define IMAGINET_TYPES_STRING   (0x54)
+#define IMAGINET_TYPES_D8   (0x61)
+#define IMAGINET_TYPES_D16  (0x62)
+#define IMAGINET_TYPES_D32  (0x64)
 #define IMAGINET_TYPES_UINT8    (0x71)
-#define IMAGINET_TYPES_UINT16    (0x72)
-#define IMAGINET_TYPES_UINT32    (0x74)
-#define IMAGINET_TYPES_UINT64    (0x78)
+#define IMAGINET_TYPES_UINT16   (0x72)
+#define IMAGINET_TYPES_UINT32   (0x74)
+#define IMAGINET_TYPES_UINT64   (0x78)
 
 // data_out [3] (12 bytes)
 #define IMAI_DATA_OUT_RANK (1)
@@ -92,14 +90,14 @@ typedef int64_t q63_t;       // 64-bit fractional data type in Q1.63 format.
 #define IMAI_DATA_OUT_COUNT (3)
 #define IMAI_DATA_OUT_TYPE float
 #define IMAI_DATA_OUT_TYPE_ID IMAGINET_TYPES_FLOAT32
-#define IMAI_DATA_OUT_SHIFT 7
+#define IMAI_DATA_OUT_SHIFT 0
 #define IMAI_DATA_OUT_OFFSET 0
-#define IMAI_DATA_OUT_SCALE 1
+#define IMAI_DATA_OUT_SCALE 0
 #define IMAI_DATA_OUT_SYMBOLS {"unlabelled", "Circle", "Push"}
 
-// data_in [1,1,128] (512 bytes)
-#define IMAI_DATA_IN_RANK (3)
-#define IMAI_DATA_IN_SHAPE (((int[]){128, 1, 1})
+// data_in [128] (512 bytes)
+#define IMAI_DATA_IN_RANK (1)
+#define IMAI_DATA_IN_SHAPE (((int[]){128})
 #define IMAI_DATA_IN_COUNT (128)
 #define IMAI_DATA_IN_TYPE float
 #define IMAI_DATA_IN_TYPE_ID IMAGINET_TYPES_FLOAT32
@@ -127,11 +125,12 @@ int IMAI_enqueue(const float *restrict data_in);
 void IMAI_finalize(void);
 int IMAI_init(void);
 
-// Implement this method to perform profiling    
+// Implement this method to perform profiling   
 void IMAI_hook_region(bool entered, int32_t region_id);
 
 // Symbol IMAI_PROFILING must be defined to enable profiling of models
 void IMAI_mtb_models_profile_log();
+void IMAI_mtb_models_print_info();
 #define IMAI_MAX_MTB_MODELS 4
 extern int32_t IMAI_mtb_models_count;
 extern mtb_ml_model_t* IMAI_mtb_models[IMAI_MAX_MTB_MODELS];
@@ -152,8 +151,6 @@ extern mtb_ml_model_t* IMAI_mtb_models[IMAI_MAX_MTB_MODELS];
     #define IMAI_REGIONS_NAMES {}
     typedef enum {IMAI_REGIONS_EMPTY} IMAI_Region_t;
 #endif
-
-#ifdef IMAI_REFLECTION
 
 typedef enum {
     IMAI_PARAM_UNDEFINED = 0,
@@ -227,5 +224,4 @@ typedef struct {
 } IMAI_api_def;
 
 IMAI_api_def *IMAI_api(void);
-#endif /* IMAI_REFLECTION */
 

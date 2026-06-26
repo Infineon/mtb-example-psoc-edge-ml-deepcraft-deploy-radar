@@ -7,7 +7,7 @@
 * Related Document: See README.md
 *
 *******************************************************************************
-* (c) 2025, Infineon Technologies AG, or an affiliate of Infineon
+* (c) 2025-2026, Infineon Technologies AG, or an affiliate of Infineon
 * Technologies AG. All rights reserved.
 * This software, associated documentation and materials ("Software") is
 * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
@@ -18,7 +18,7 @@
 * agreement applies, then any use, reproduction, modification, translation, or
 * compilation of this Software is prohibited without the express written
 * permission of Infineon.
-* 
+*
 * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
 * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
 * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
@@ -54,6 +54,19 @@
 /*******************************************************************************
 * Macros
 ********************************************************************************/
+/* SPI controller */
+#ifdef USE_KIT_PSE84_HMI
+#define RADAR_SPI_CONTROLLER_HW     CYBSP_SPI_RADAR_CONTROLLER_HW
+#define RADAR_SPI_CONTROLLER_IRQ    CYBSP_SPI_RADAR_CONTROLLER_IRQ
+#define RADAR_SPI_CONTROLLER_config CYBSP_SPI_RADAR_CONTROLLER_config
+#define RADAR_SPI_SLAVE_SELECT      CY_SCB_SPI_SLAVE_SELECT0
+#else
+#define RADAR_SPI_CONTROLLER_HW     CYBSP_SPI_CONTROLLER_HW
+#define RADAR_SPI_CONTROLLER_IRQ    CYBSP_SPI_CONTROLLER_IRQ
+#define RADAR_SPI_CONTROLLER_config CYBSP_SPI_CONTROLLER_config
+#define RADAR_SPI_SLAVE_SELECT      CY_SCB_SPI_SLAVE_SELECT1
+#endif
+
 /* These sizes and masks must be aligned. */
 #define DEFAULT_FIFO_SETTING                            6144
 
@@ -66,7 +79,7 @@
 #define RING_BUFFER_SIZE                                0x00010000 /* 64k samples */
 
 #define XENSIV_BGT60TRXX_IRQ_PRIORITY                   (1U) 
-#define SPI_INTR_NUM                                    ((IRQn_Type) CYBSP_SPI_CONTROLLER_IRQ)
+#define SPI_INTR_NUM                                    ((IRQn_Type) RADAR_SPI_CONTROLLER_IRQ)
 #define SPI_INTR_PRIORITY                               (2U)
 
 
@@ -142,7 +155,7 @@ __attribute__ ((section(".cy_socmem_data"), used)) dev_bgt60trxx_t radar = {0};
 *******************************************************************************/
 void mSPI_Interrupt(void)
 {
-    Cy_SCB_SPI_Interrupt(CYBSP_SPI_CONTROLLER_HW, &SPI_context);
+    Cy_SCB_SPI_Interrupt(RADAR_SPI_CONTROLLER_HW, &SPI_context);
 }
 
 
@@ -374,7 +387,7 @@ cy_rslt_t radar_init(void)
 {
     cy_rslt_t result;
 
-    result = Cy_SCB_SPI_Init(CYBSP_SPI_CONTROLLER_HW, &CYBSP_SPI_CONTROLLER_config, &SPI_context);
+    result = Cy_SCB_SPI_Init(RADAR_SPI_CONTROLLER_HW, &RADAR_SPI_CONTROLLER_config, &SPI_context);
     if (result != CY_RSLT_SUCCESS)
     {
         CY_ASSERT(0);
@@ -393,9 +406,9 @@ cy_rslt_t radar_init(void)
         NVIC_EnableIRQ(SPI_INTR_NUM);
 
         /* Set active target select to line 0 */
-        Cy_SCB_SPI_SetActiveSlaveSelect(CYBSP_SPI_CONTROLLER_HW, CY_SCB_SPI_SLAVE_SELECT1);
+        Cy_SCB_SPI_SetActiveSlaveSelect(RADAR_SPI_CONTROLLER_HW, RADAR_SPI_SLAVE_SELECT);
         /* Enable SPI Controller block. */
-        Cy_SCB_SPI_Enable(CYBSP_SPI_CONTROLLER_HW);
+        Cy_SCB_SPI_Enable(RADAR_SPI_CONTROLLER_HW);
     }
 
 
@@ -411,7 +424,7 @@ cy_rslt_t radar_init(void)
     radar.skipped_frames = 0;
     
     /* Enable the RADAR. */
-    radar.bgt60_obj.iface.scb_inst = CYBSP_SPI_CONTROLLER_HW;
+    radar.bgt60_obj.iface.scb_inst = RADAR_SPI_CONTROLLER_HW;
     radar.bgt60_obj.iface.spi = &SPI_context;
     radar.bgt60_obj.iface.sel_port = CYBSP_RSPI_CS_PORT;
     radar.bgt60_obj.iface.sel_pin = CYBSP_RSPI_CS_PIN;
